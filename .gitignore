@@ -1,0 +1,13 @@
+*.png
+*.jpg
+*.jpeg
+*.peg
+*.pdf
+
+images/
+venv/
+pdf/
+chroma_db/
+.env
+extracted_content/
+__pycache__/
