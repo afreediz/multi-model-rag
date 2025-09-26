@@ -310,7 +310,7 @@ class PDFContentExtractor:
             
             # 1. Extract text
             text, text_file = self.extract_text(page, page_num + 1)
-            page_result["text"] = text[:200] + "..." if len(text) > 200 else text
+            page_result["text"] = text
             page_result["text_file"] = text_file
             
             # 2. Extract images
