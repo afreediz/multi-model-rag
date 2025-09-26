@@ -20,6 +20,12 @@ project/
 
 ---
 
+## Quick run:
+```
+source venv/bin/activate
+python project/main.py
+```
+
 ## 🔄 Workflow
 
 ### 1️⃣ Extraction
