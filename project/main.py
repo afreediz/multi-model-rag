@@ -1,8 +1,8 @@
 from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import HTMLResponse
-from agent_azure import chat_with_agent, reset_conversation, multimodel_rag
-from project.extractor import extract_pdf
+from agent_azure import chat_with_agent, reset_conversation, MultimodelRAG
+from extractor import extract_pdf
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.responses import JSONResponse
 from views import ChatMessage, ChatResponse
@@ -67,8 +67,8 @@ def upload_pdf(file: UploadFile = File(...)):
 
     extract_pdf(pdf_path, output_dir)
 
-    text_data, images_data = multimodel_rag.load_data(output_dir)
-    multimodel_rag.vectorize_data(text_data, images_data)
+    text_data, images_data = MultimodelRAG.load_data(output_dir)
+    MultimodelRAG.vectorize_data(text_data, images_data)
 
     return JSONResponse(
         content={

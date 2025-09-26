@@ -17,7 +17,7 @@ import numpy as np
 Settings.llm = Ollama(model="llama3", request_timeout=120.0, temperature=0.1)
 Settings.embed_model = "local:BAAI/bge-base-en-v1.5"
 
-class Multimodel_RAG:
+class MultimodelRAG:
     def __init__(self):
         # Initialize ChromaDB client with persistent storage
         chroma_client = chromadb.PersistentClient(path="./chroma_db")
@@ -136,7 +136,7 @@ class Multimodel_RAG:
 
     
 if __name__ == "__main__":
-    multimodel = Multimodel_RAG()
+    multimodel = MultimodelRAG()
     
     data_dir = "extracted_content"
 

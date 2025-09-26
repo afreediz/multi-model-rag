@@ -6,10 +6,10 @@ from llama_index.core import Settings
 from llama_index.core.agent.workflow import AgentStream
 import asyncio
 
-from project.rag import Multimodel_RAG
+from rag import MultimodelRAG
 
-multimodel_rag = Multimodel_RAG()
-text_engine, image_engine = multimodel_rag.get_retrieval_engine()
+MultimodelRAG = MultimodelRAG()
+text_engine, image_engine = MultimodelRAG.get_retrieval_engine()
 
 def query_kb(query: str) -> str:
     """Query from knowledge base - clean version"""

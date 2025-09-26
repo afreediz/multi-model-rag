@@ -3,7 +3,7 @@ from langchain_openai import AzureChatOpenAI
 from langchain.memory import ConversationBufferMemory
 from langchain_core.prompts import PromptTemplate
 from langchain.tools import Tool
-from project.rag import Multimodel_RAG
+from rag import MultimodelRAG
 import base64
 import os
 from typing import Optional
@@ -11,8 +11,8 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # Initialize RAG engines
-multimodel_rag = Multimodel_RAG()
-text_engine, image_engine = multimodel_rag.get_retrieval_engine()
+MultimodelRAG = MultimodelRAG()
+text_engine, image_engine = MultimodelRAG.get_retrieval_engine()
 
 def image_to_base64(path: str) -> str:
     """Convert image to base64 string"""
@@ -90,7 +90,7 @@ def text_retriever(query: str) -> str:
             if sources:
                 result += f"\n\nSources: {', '.join(sources)}"
 
-        query_result = multimodel_rag.retrieve_results_from_image_index(query)
+        query_result = MultimodelRAG.retrieve_results_from_image_index(query)
         paths = []
         for node in query_result.nodes:
             if hasattr(node, 'metadata') and 'filepath' in node.metadata:
